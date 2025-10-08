@@ -25,7 +25,8 @@ try {
     $stmt->execute([$username]);
     $admin = $stmt->fetch();
     
-    if ($admin && password_verify($password, $admin['password'])) {
+    // パスワードを平文で比較
+    if ($admin && $password === $admin['password']) {
         // ログイン成功
         $_SESSION['admin_logged_in'] = true;
         $_SESSION['admin_id'] = $admin['id'];

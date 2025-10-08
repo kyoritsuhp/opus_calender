@@ -11,8 +11,8 @@ $password = 'admin123';  // パスワード
 try {
     $pdo = getDbConnection();
     
-    // パスワードをハッシュ化
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+    // パスワードは平文のまま
+    $plaintextPassword = $password;
     
     // 既存のユーザーをチェック
     $stmt = $pdo->prepare("SELECT id FROM admins WHERE username = ?");
@@ -22,12 +22,12 @@ try {
     if ($existing) {
         // 既存のユーザーのパスワードを更新
         $stmt = $pdo->prepare("UPDATE admins SET password = ? WHERE username = ?");
-        $result = $stmt->execute([$hashedPassword, $username]);
+        $result = $stmt->execute([$plaintextPassword, $username]);
         $message = "管理者アカウントのパスワードを更新しました。";
     } else {
         // 新規ユーザーを作成
         $stmt = $pdo->prepare("INSERT INTO admins (username, password) VALUES (?, ?)");
-        $result = $stmt->execute([$username, $hashedPassword]);
+        $result = $stmt->execute([$plaintextPassword, $username]);
         $message = "管理者アカウントを作成しました。";
     }
     

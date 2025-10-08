@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 
 -- デフォルト管理者アカウント（パスワード: admin123）
-INSERT INTO admins (username, password) VALUES 
-('admin', '$2y$10$YourHashedPasswordHere');
+-- パスワードは平文で保存されます
+INSERT INTO admins (username, password) VALUES ('admin', 'admin123');
 
 -- イベントテーブル
 CREATE TABLE IF NOT EXISTS events (
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS events (
     end_date DATE NOT NULL,
     start_time TIME,
     end_time TIME,
-    color VARCHAR(7) DEFAULT '#4285f4',
+    color VARCHAR(7) DEFAULT '#a2d2ff',
     created_by INT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

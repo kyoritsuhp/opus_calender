@@ -50,14 +50,22 @@ if (!$event) {
             <input type="time" id="endTime" name="end_time" value="<?php echo htmlspecialchars($event['end_time'] ?? ''); ?>">
         </div>
     </div>
-    <div class="form-group">
+<div class="form-group">
         <label>色</label>
-        <?php $colors = ['#2980b9', '#27ae60', '#d35400', '#c0392b']; ?>
+        <?php
+        // 色とラベルを対応させる連想配列
+        $colors = [
+            '#2980b9' => '医師',
+            '#27ae60' => '会議',
+            '#d35400' => '委員会',
+            '#c0392b' => 'その他'
+        ];
+        ?>
         <div class="color-picker">
-            <?php foreach ($colors as $color): ?>
+            <?php foreach ($colors as $color => $label): ?>
                 <div class="color-option <?php echo ($event['color'] == $color) ? 'selected' : ''; ?>" 
                      style="background: <?php echo $color; ?>;" 
-                     data-color="<?php echo $color; ?>"></div>
+                     data-color="<?php echo $color; ?>"><?php echo htmlspecialchars($label); ?></div>
             <?php endforeach; ?>
         </div>
     </div>

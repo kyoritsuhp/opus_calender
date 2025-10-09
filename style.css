@@ -267,13 +267,38 @@ body {
 .form-row { display: flex; gap: 20px; }
 .form-row .form-group { flex: 1; }
 
-.color-picker { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-.color-option {
-    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
-    border: 3px solid transparent; transition: all 0.2s ease;
+.color-picker {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
 }
-.color-option:hover { transform: scale(1.1); }
-.color-option.selected { border-color: var(--primary-color); transform: scale(1.1); }
+
+.color-option {
+    padding: 8px 16px; /* テキストが入るように余白を調整 */
+    border-radius: 8px; /* 角丸にする */
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+    font-size: 14px; /* 文字サイズを指定 */
+    font-weight: 500; /* 文字の太さを指定 */
+    color: #ffffff; /* 文字色を白に */
+    display: inline-flex; /* テキストを中央に配置 */
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1; /* ボタンが均等に広がるように */
+}
+
+.color-option:hover {
+    transform: translateY(-2px); /* ホバー時に少し浮き上がらせる */
+    opacity: 0.9;
+}
+
+.color-option.selected {
+    border-color: var(--primary-color); /* 選択されたアイテムの枠線を強調 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 選択時に影を追加 */
+}
         
 .modal-footer {
     padding: 20px 30px;

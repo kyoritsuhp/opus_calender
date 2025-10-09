@@ -333,4 +333,10 @@ body {
     .day-number { font-size: 13px; }
     .event { font-size: 11px; padding: 0 6px; height: 22px; line-height: 22px; }
 }
-
+/* カラーピッカーの注意書き */
+.color-select-warning {
+    font-size: 12px;
+    font-weight: normal; /* ラベルの太さを継承しないように */
+    color: var(--danger-color); /* 既存の変数を利用 */
+    margin-left: 15px;
+}

@@ -183,7 +183,7 @@ $isAdmin = isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'];
 
     <script>
         const isAdmin = <?php echo json_encode($isAdmin); ?>;
-        let selectedColor = '#2980b9';
+        let selectedColor = null;
         let draggedEvent = null;
         let events = [];
         let currentFilter = 'all'; 

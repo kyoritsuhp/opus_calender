@@ -35,6 +35,9 @@ if ($nextMonth > 12) {
     $nextMonth = 1;
     $nextYear++;
 }
+
+// 管理者かどうかを判定
+$isAdmin = isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'];
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -64,7 +67,7 @@ if ($nextMonth > 12) {
             </div>
 
             <div class="controls-group">
-                <?php if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in']): ?>
+                <?php if ($isAdmin): ?>
                     <div class="user-info">
                         <span>管理者: <?php echo htmlspecialchars($_SESSION['admin_username']); ?></span>
                         <button class="logout-btn" onclick="logout()">ログアウト</button>
@@ -90,24 +93,40 @@ if ($nextMonth > 12) {
                     for ($week = 0; $week < 6; $week++) {
                         echo '<tr>';
                         for ($day = 0; $day < 7; $day++) {
-                            $cellDate = ''; $cellClass = ''; $cellDay = '';
+                            // Reset variables for each cell
+                            $cellDate = '';
+                            $cellDay = '';
+                            $classes = []; // Use an array for CSS classes
+
                             if ($week == 0 && $day < $dayOfWeek) {
+                                // Previous month's days
                                 $cellDay = $startPrevDays + $day;
                                 $cellDate = sprintf('%04d-%02d-%02d', $prevYear, $prevMonth, $cellDay);
-                                $cellClass = 'other-month';
+                                $classes[] = 'other-month';
                             } elseif ($currentDay <= $daysInMonth) {
+                                // Current month's days
                                 $cellDay = $currentDay;
                                 $cellDate = sprintf('%04d-%02d-%02d', $year, $month, $cellDay);
-                                if ($cellDate == $today) { $cellClass = 'today'; }
+                                if ($cellDate == $today) {
+                                    $classes[] = 'today';
+                                }
                                 $currentDay++;
                             } else {
+                                // Next month's days
                                 $cellDay = $currentDay - $daysInMonth;
                                 $cellDate = sprintf('%04d-%02d-%02d', $nextYear, $nextMonth, $cellDay);
-                                $cellClass = 'other-month';
+                                $classes[] = 'other-month';
                                 $currentDay++;
                             }
-                            $isAdmin = isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'];
+
+                            // Add sunday class for the first column (day index 0)
+                            if ($day == 0) {
+                                $classes[] = 'sunday';
+                            }
+
+                            $cellClass = implode(' ', $classes);
                             $onclick = $isAdmin ? "onclick=\"showEventModal('$cellDate')\"" : "";
+
                             echo "<td class=\"$cellClass\" data-date=\"$cellDate\" $onclick>";
                             echo "<div class=\"day-number\">$cellDay</div>";
                             echo "<div class=\"events\" id=\"events-$cellDate\"></div>";
@@ -146,12 +165,12 @@ if ($nextMonth > 12) {
         </div>
     </div>
 
-    <!-- イベント追加/編集モーダル -->
+    <!-- イベント表示/編集モーダル -->
     <div id="eventModal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h2 id="modalTitle"></h2></div>
             <div class="modal-body">
-                <!-- フォームはJavaScriptによってここに読み込まれます -->
+                <!-- フォームや詳細内容はJavaScriptによってここに読み込まれます -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-danger" id="deleteBtn" style="display: none; margin-right: auto;" onclick="deleteEvent()">削除</button>
@@ -163,6 +182,7 @@ if ($nextMonth > 12) {
     </div>
 
     <script>
+        const isAdmin = <?php echo json_encode($isAdmin); ?>;
         let selectedColor = '#2980b9';
         let draggedEvent = null;
         let events = [];
@@ -178,38 +198,55 @@ if ($nextMonth > 12) {
         function showLoginModal() { document.getElementById('loginModal').style.display = 'block'; }
         function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
         
-        function showEventModal(date, eventId = null) {
+        function showEventModal(date, eventId = null, isReadOnly = false) {
             const modal = document.getElementById('eventModal');
             const modalTitle = document.getElementById('modalTitle');
             const modalBody = modal.querySelector('.modal-body');
             const deleteBtn = document.getElementById('deleteBtn');
+            const saveBtn = modal.querySelector('.modal-footer .btn-primary');
+            const cancelBtn = modal.querySelector('.modal-footer .btn-secondary');
 
-            const url = eventId ? `edit_post.php?id=${eventId}` : `new_post.php?date=${date}`;
+            let url;
+            if (eventId) { // 既存のイベントをクリックした場合
+                if (isReadOnly) {
+                    url = `view_post.php?id=${eventId}`;
+                    modalTitle.textContent = '予定の詳細';
+                } else {
+                    url = `edit_post.php?id=${eventId}`;
+                    modalTitle.textContent = '予定を編集';
+                }
+            } else { // 日付セルをクリックした場合 (新規作成)
+                url = `new_post.php?date=${date}`;
+                modalTitle.textContent = '予定を追加';
+            }
 
             fetch(url)
                 .then(response => {
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
-                    }
+                    if (!response.ok) throw new Error('Network response was not ok');
                     return response.text();
                 })
                 .then(html => {
                     modalBody.innerHTML = html;
                     
-                    if (eventId) {
-                        modalTitle.textContent = '予定を編集';
-                        deleteBtn.style.display = 'inline-block';
-                        const selectedOption = modalBody.querySelector('.color-option.selected');
-                        if (selectedOption) {
-                            selectedColor = selectedOption.dataset.color;
-                        }
-                    } else {
-                        modalTitle.textContent = '予定を追加';
+                    // ボタンの表示/非表示を制御
+                    if (isReadOnly) {
                         deleteBtn.style.display = 'none';
-                        selectedColor = modalBody.querySelector('.color-option').dataset.color;
+                        saveBtn.style.display = 'none';
+                        cancelBtn.textContent = '閉じる';
+                    } else {
+                        saveBtn.style.display = 'inline-block';
+                        cancelBtn.textContent = 'キャンセル';
+                        if (eventId) { // 編集モード
+                            deleteBtn.style.display = 'inline-block';
+                            const selectedOption = modalBody.querySelector('.color-option.selected');
+                            if (selectedOption) selectedColor = selectedOption.dataset.color;
+                        } else { // 新規作成モード
+                            deleteBtn.style.display = 'none';
+                            selectedColor = modalBody.querySelector('.color-option').dataset.color;
+                        }
+                        setupColorPicker();
                     }
 
-                    setupColorPicker();
                     modal.style.display = 'block';
                 })
                 .catch(error => {
@@ -221,7 +258,8 @@ if ($nextMonth > 12) {
         function submitModalForm() {
             const form = document.querySelector('#eventModal .modal-body form');
             if (form) {
-                form.requestSubmit();
+                // `saveEvent`を直接呼び出す代わりにフォームをサブミットする
+                form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
             }
         }
 
@@ -344,6 +382,7 @@ if ($nextMonth > 12) {
                     }
                     
                     const startCell = row.children[startCol];
+                    if (!startCell) return; // セルが存在しない場合はスキップ
                     const eventsContainer = startCell.querySelector('.events');
 
                     const eventEl = document.createElement('div');
@@ -365,13 +404,13 @@ if ($nextMonth > 12) {
                         eventEl.classList.add('event-single-day');
                     }
 
-                    eventEl.draggable = <?php echo (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in']) ? 'true' : 'false'; ?>;
-                    <?php if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in']): ?>
+                    eventEl.draggable = isAdmin;
+                    // ログイン状態に関わらずクリックイベントを設定
                     eventEl.onclick = function(e) {
                         e.stopPropagation();
-                        showEventModal(startCell.dataset.date, event.id);
+                        // 管理者でない場合は読み取り専用(isReadOnly=true)でモーダルを開く
+                        showEventModal(startCell.dataset.date, event.id, !isAdmin);
                     };
-                    <?php endif; ?>
                     
                     eventsContainer.appendChild(eventEl);
                 });
@@ -379,28 +418,28 @@ if ($nextMonth > 12) {
         }
 
         function setupDragAndDrop() {
-            <?php if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in']): ?>
-            document.addEventListener('dragstart', (e) => {
-                if (e.target.classList.contains('event')) {
-                    draggedEvent = e.target;
-                    e.target.classList.add('dragging');
-                }
-            });
-            document.addEventListener('dragend', (e) => { 
-                if (draggedEvent) {
-                    draggedEvent.classList.remove('dragging');
-                    draggedEvent = null;
-                }
-            });
-            document.addEventListener('dragover', (e) => { if (e.target.closest('td')) { e.preventDefault(); } });
-            document.addEventListener('drop', (e) => {
-                e.preventDefault();
-                const td = e.target.closest('td');
-                if (td && draggedEvent) {
-                    updateEventDate(draggedEvent.dataset.eventId, td.dataset.date);
-                }
-            });
-            <?php endif; ?>
+            if (isAdmin) {
+                document.addEventListener('dragstart', (e) => {
+                    if (e.target.classList.contains('event')) {
+                        draggedEvent = e.target;
+                        e.target.classList.add('dragging');
+                    }
+                });
+                document.addEventListener('dragend', (e) => { 
+                    if (draggedEvent) {
+                        draggedEvent.classList.remove('dragging');
+                        draggedEvent = null;
+                    }
+                });
+                document.addEventListener('dragover', (e) => { if (e.target.closest('td')) { e.preventDefault(); } });
+                document.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const td = e.target.closest('td');
+                    if (td && draggedEvent) {
+                        updateEventDate(draggedEvent.dataset.eventId, td.dataset.date);
+                    }
+                });
+            }
         }
 
         function updateEventDate(eventId, newDateStr) {

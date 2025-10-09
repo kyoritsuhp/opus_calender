@@ -1,13 +1,16 @@
 :root {
-    --primary-color: #6a89cc;
-    --secondary-color: #b8e994;
-    --background-color: #f8f9fa;
-    --font-color: #343a40;
-    --white-color: #ffffff;
-    --border-color: #dee2e6;
-    --shadow-color: rgba(0, 0, 0, 0.08);
-    --header-gradient: linear-gradient(135deg, #f3a683 0%, #ff6b6b 100%);
-    --button-gradient: linear-gradient(135deg, #6a89cc 0%, #4a69bd 100%);
+    /* ホワイトテーマ用のカラーパレット */
+    --primary-color: #007bff; /* 主要なボタンやリンクに使われるクリーンな青 */
+    --secondary-color: #6c757d; /* 補助的な要素に使われる落ち着いたグレー */
+    --background-color: #fdfdff; /* ほぼ白に近い、清潔感のある背景色 */
+    --font-color: #212529; /* 可読性の高いダークグレー */
+    --white-color: #ffffff; /* コンテンツエリアの背景色 */
+    --border-color: #e9ecef; /* 要素を区切るための薄いグレー */
+    --shadow-color: rgba(45, 55, 72, 0.08); /* より繊細な影 */
+    --success-color: #28a745; /* 「今日」ボタンなどに使う緑 */
+    --danger-color: #dc3545; /* 削除ボタンなどに使う赤 */
+    --warning-color: #ffc107; /* ログアウトボタンなどに使う黄色 */
+    --highlight-bg: #e7f3ff; /* 「今日」の日付をハイライトする背景色 */
 }
 
 * {
@@ -31,10 +34,11 @@ body {
 
 .header {
     background: var(--white-color);
-    border-radius: 20px;
+    border-radius: 12px; /* 少し角を丸くする */
     padding: 20px 30px;
     margin-bottom: 20px;
-    box-shadow: 0 8px 32px var(--shadow-color);
+    box-shadow: 0 4px 12px var(--shadow-color); /* 影を柔らかく */
+    border: 1px solid var(--border-color);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -49,91 +53,91 @@ body {
 }
         
 .month-year-display {
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 24px; /* 少しサイズ調整 */
+    font-weight: 600; /* 太さを調整 */
     color: var(--font-color);
-    min-width: 220px;
+    min-width: 200px;
     text-align: center;
 }
 
+/* ボタン共通スタイル */
 .nav-btn, .today-btn, .login-btn, .logout-btn {
     border: none;
     color: var(--white-color);
     padding: 10px 22px;
-    border-radius: 50px;
+    border-radius: 8px; /* 角丸を調整 */
     cursor: pointer;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.nav-btn:hover, .today-btn:hover, .login-btn:hover, .logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
         
 .nav-btn {
-    background: var(--button-gradient);
-    width: 44px;
-    height: 44px;
+    background-color: var(--primary-color);
+    width: 40px; /* サイズ調整 */
+    height: 40px;
     padding: 0;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 18px;
 }
 
-.nav-btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 25px rgba(106, 137, 204, 0.4);
-}
+.today-btn { background-color: var(--success-color); }
+.login-btn { background-color: var(--primary-color); }
+.logout-btn { background-color: var(--secondary-color); }
 
-.today-btn { background: linear-gradient(135deg, #78e08f 0%, #45b85a 100%); }
-.login-btn { background: linear-gradient(135deg, #ff7979 0%, #eb4d4b 100%); }
-.logout-btn { background: linear-gradient(135deg, #f7b733 0%, #fc4a1a 100%); }
-
-.today-btn:hover, .login-btn:hover, .logout-btn:hover {
-     transform: translateY(-3px);
-}
-        
 .color-filter { display: flex; gap: 10px; align-items: center; }
 .filter-title { font-weight: 600; font-size: 14px; color: #888; }
 .filter-color-box {
-    width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
     border: 3px solid transparent; transition: all 0.2s ease-in-out;
 }
-.filter-color-box:hover, .filter-color-box.active {
-    transform: scale(1.15);
+.filter-color-box:hover { transform: scale(1.1); }
+.filter-color-box.active {
+    transform: scale(1.1);
     border-color: var(--primary-color);
 }
 .filter-color-box.all {
-    background-color: #ccc;
-    font-size: 12px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
+    background-color: #ccc; font-size: 11px; font-weight: bold;
+    display: flex; align-items: center; justify-content: center; color: #fff;
 }
 
 .calendar-container {
     background: var(--white-color);
-    border-radius: 20px;
+    border-radius: 12px;
     padding: 25px;
-    box-shadow: 0 8px 32px var(--shadow-color);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border: 1px solid var(--border-color);
 }
 
 .calendar {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 12px;
+    border-spacing: 10px; /* 少し間隔を調整 */
     table-layout: fixed;
 }
 
+/* カレンダーヘッダー（曜日） */
 .calendar th {
-    background: var(--header-gradient);
-    color: var(--white-color);
-    padding: 6px;
+    background: transparent; /* 背景をなくす */
+    color: var(--secondary-color); /* 文字色をグレーに */
+    padding: 10px;
     text-align: center;
-    font-weight: 700;
-    border-radius: 12px;
-    font-size: 16px;
+    font-weight: 600;
+    border-radius: 0; /* 角丸をなくす */
+    font-size: 14px;
+    text-transform: uppercase;
+}
+/* 日曜日の曜日テキストをピンク色に */
+.calendar th:first-child {
+    color: #e67c94;
 }
 
 .calendar td {
@@ -141,109 +145,110 @@ body {
     border: 1px solid var(--border-color);
     height: 140px;
     vertical-align: top;
-    padding: 12px;
-    border-radius: 12px;
+    padding: 10px;
+    border-radius: 8px; /* 角丸を調整 */
     position: relative;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
+/* tdホバー時のtransformを削除し、点滅バグを解消 */
 .calendar td:hover {
     border-color: var(--primary-color);
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px var(--shadow-color);
+    box-shadow: 0 6px 12px var(--shadow-color);
 }
 
 .day-number {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--font-color);
     margin-bottom: 8px;
-    font-size: 15px;
-    position: relative;
-    z-index: 2;
+    font-size: 14px;
 }
 
-.today { background: #eef5ff !important; }
-.today .day-number { color: var(--primary-color); }
-.other-month { background: #fdfdfd !important; opacity: 0.6; }
+.today { background: var(--highlight-bg) !important; }
+.today .day-number { color: var(--primary-color); font-weight: 700; }
+.other-month { background: #f9fafb !important; opacity: 0.8; }
+.other-month .day-number { color: #aaa; }
+
+/* ========== ここから追加 ========== */
+/* 日曜日の列のスタイル */
+.calendar td.sunday {
+    background-color: #fff0f3; /* 淡いピンク */
+}
+/* 日曜日の日付テキストの色 */
+.calendar td.sunday .day-number {
+    color: #e67c94;
+}
+/* 「今日」が日曜日の場合 */
+.calendar td.sunday.today {
+    background-color: #ffe6eb !important;
+}
+/* 他の月の日曜日 */
+.calendar td.sunday.other-month {
+    background-color: #fff8fa !important;
+}
+/* ========== ここまで追加 ========== */
+
 
 .events {
-    position: absolute;
-    top: 40px;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: absolute; top: 36px; left: 0; right: 0; bottom: 0;
 }
 
 .event {
     position: absolute;
-    height: 25px;
-    line-height: 25px;
-    color: #fff;
-    padding: 0 8px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: move;
-    transition: all 0.3s ease;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    z-index: 1;
+    height: 24px; line-height: 24px;
+    color: #fff; padding: 0 8px; font-size: 12px; font-weight: 500;
+    cursor: pointer; /* 編集できない場合もクリックできるのでポインターに変更 */
+    transition: all 0.3s ease; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; z-index: 1;
 }
-.event:hover { opacity: 0.8; }
-.event.dragging { opacity: 0.5; z-index: 99; }
+.event:hover { opacity: 0.85; }
+.event.dragging { opacity: 0.5; z-index: 99; cursor: move; }
+.event.event-start { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.event.event-end { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+.event.event-single-day { border-radius: 4px; }
 
-.event.event-start {
-    border-top-left-radius: 4px;
-    border-bottom-left-radius: 4px;
-}
-.event.event-end {
-    border-top-right-radius: 4px;
-    border-bottom-right-radius: 4px;
-}
-.event.event-single-day {
-    border-radius: 4px;
-}
-
+/* モーダル */
 .modal {
     display: none; position: fixed; z-index: 1000; left: 0; top: 0;
-    width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);
     animation: fadeIn 0.3s ease;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 .modal-content {
     display: flex; flex-direction: column;
-    background: var(--white-color); margin: 5% auto; padding: 0; border-radius: 20px;
-    width: 90%; max-width: 550px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    background: var(--white-color); margin: 5% auto; padding: 0; border-radius: 12px;
+    width: 90%; max-width: 550px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     animation: slideIn 0.3s ease;
     max-height: 90vh;
+    border: 1px solid var(--border-color);
 }
-@keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideIn { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 .modal-header {
     padding: 20px 30px;
     border-bottom: 1px solid var(--border-color);
+    position: relative;
 }
-.modal-header h2 { color: var(--font-color); font-size: 22px; }
+.modal-header h2 { color: var(--font-color); font-size: 20px; }
+
 .close {
     position: absolute; top: 15px; right: 20px;
     color: #aaa; font-size: 32px; font-weight: bold; cursor: pointer; transition: color 0.3s ease;
 }
 .close:hover { color: #000; }
         
-.modal-body {
-    padding: 30px;
-    overflow-y: auto;
-}
+.modal-body { padding: 30px; overflow-y: auto; }
         
 .form-group { margin-bottom: 20px; }
-.form-group label { display: block; margin-bottom: 10px; color: var(--font-color); font-weight: 600; }
+.form-group label { display: block; margin-bottom: 8px; color: #555; font-weight: 500; font-size: 14px; }
 .form-group input, .form-group textarea {
-    width: 100%; padding: 12px 15px; border: 2px solid var(--border-color);
-    border-radius: 10px; font-size: 15px; transition: border-color 0.3s ease;
+    width: 100%; padding: 12px; border: 1px solid #ccc;
+    border-radius: 8px; font-size: 15px; transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .form-group input:focus, .form-group textarea:focus {
     outline: none; border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 }
 .form-group textarea { resize: vertical; min-height: 100px; }
         
@@ -252,35 +257,42 @@ body {
 
 .color-picker { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 .color-option {
-    width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
-    border: 4px solid transparent; transition: all 0.3s ease;
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    border: 3px solid transparent; transition: all 0.2s ease;
 }
 .color-option:hover { transform: scale(1.1); }
-.color-option.selected { border-color: var(--primary-color); }
+.color-option.selected { border-color: var(--primary-color); transform: scale(1.1); }
         
 .modal-footer {
     padding: 20px 30px;
     border-top: 1px solid var(--border-color);
-    background-color: #f9f9f9;
+    background-color: #f9fafb;
     display: flex;
     justify-content: flex-end;
     gap: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
 }
+/* フッターのボタン */
 .btn {
-    padding: 12px 28px; border: none; border-radius: 50px;
-    cursor: pointer; font-weight: 600; transition: all 0.3s ease; font-size: 15px;
+    padding: 10px 24px; border: none; border-radius: 8px;
+    cursor: pointer; font-weight: 500; transition: all 0.2s ease; font-size: 14px;
 }
         
-.btn-primary { background: var(--button-gradient); color: var(--white-color); }
-.btn-secondary { background: #e9ecef; color: var(--font-color); }
-.btn-danger { background: linear-gradient(135deg, #ff7979 0%, #eb4d4b 100%); color: var(--white-color); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.btn-primary { background-color: var(--primary-color); color: var(--white-color); }
+.btn-secondary { background-color: #e9ecef; color: var(--font-color); border: 1px solid #ddd; }
+.btn-danger { background-color: var(--danger-color); color: var(--white-color); }
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
 
-.user-info { display: flex; align-items: center; gap: 15px; }
+.user-info { display: flex; align-items: center; gap: 15px; font-size: 14px; color: var(--secondary-color); }
+.user-info span { font-weight: 500; }
 
 @media (max-width: 992px) {
+    body { padding: 10px; }
     .header { flex-direction: column; gap: 20px; align-items: stretch; }
-    .calendar td { height: 100px; padding: 8px; border-spacing: 8px; }
+    .calendar-container { padding: 15px; }
+    .calendar { border-spacing: 5px; }
+    .calendar td { height: 100px; padding: 8px; }
     .day-number { font-size: 13px; }
     .event { font-size: 11px; padding: 0 6px; height: 22px; line-height: 22px; }
 }

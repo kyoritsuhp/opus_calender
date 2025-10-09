@@ -57,13 +57,13 @@ $isAdmin = isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'];
                 <button class="today-btn" onclick="goToToday()">今日</button>
             </div>
 
-            <div class="controls-group color-filter">
+			<div class="controls-group color-filter">
                 <span class="filter-title">フィルター:</span>
                 <div class="filter-color-box all active" onclick="filterEvents('all')">全て</div>
-                <div class="filter-color-box" style="background: #2980b9;" data-color="#2980b9" onclick="filterEvents('#2980b9')"></div>
-                <div class="filter-color-box" style="background: #27ae60;" data-color="#27ae60" onclick="filterEvents('#27ae60')"></div>
-                <div class="filter-color-box" style="background: #d35400;" data-color="#d35400" onclick="filterEvents('#d35400')"></div>
-                <div class="filter-color-box" style="background: #c0392b;" data-color="#c0392b" onclick="filterEvents('#c0392b')"></div>
+                <div class="filter-color-box" style="background: #2980b9;" data-color="#2980b9" onclick="filterEvents('#2980b9')">医師</div>
+                <div class="filter-color-box" style="background: #27ae60;" data-color="#27ae60" onclick="filterEvents('#27ae60')">会議室</div>
+                <div class="filter-color-box" style="background: #d35400;" data-color="#d35400" onclick="filterEvents('#d35400')">委員会</div>
+                <div class="filter-color-box" style="background: #c0392b;" data-color="#c0392b" onclick="filterEvents('#c0392b')">その他</div>
             </div>
 
             <div class="controls-group">

@@ -96,17 +96,29 @@ body {
 .color-filter { display: flex; gap: 10px; align-items: center; }
 .filter-title { font-weight: 600; font-size: 14px; color: #888; }
 .filter-color-box {
-    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
-    border: 3px solid transparent; transition: all 0.2s ease-in-out;
+    padding: 6px 16px; /* サイズを調整 */
+    border-radius: 8px; /* 角丸にする */
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff; /* 文字色を白に */
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.filter-color-box:hover { transform: scale(1.1); }
+.filter-color-box:hover { 
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
 .filter-color-box.active {
-    transform: scale(1.1);
+    transform: translateY(-2px);
     border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 .filter-color-box.all {
-    background-color: #ccc; font-size: 11px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center; color: #fff;
+    background-color: var(--secondary-color); /* 色をグレー系に変更 */
 }
 
 .calendar-container {
